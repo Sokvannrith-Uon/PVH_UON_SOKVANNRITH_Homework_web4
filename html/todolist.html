@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO Lisk</title>
+    <link rel="stylesheet" href="../src/output.css" />
+  </head>
+  <body class="min-h-screen px-16 py-10 bg-cyan-300">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-5xl font-black text-black">Task List</h1>
+      <button
+        onclick="openAddModal()"
+        class="bg-purple-800 text-white font-bold  px-8 py-4 rounded-2xl hover:bg-purple-900 transition"
+      >
+        Add Task
+      </button>
+    </div>
+
+    <div class="bg-white rounded-2xl px-10 py-5 grid grid-cols-4 mb-4 shadow-sm">
+      <span class="text-cyan-400 font-bold text-lg">Task</span>
+      <span class="text-cyan-400 font-bold text-lg">Priority</span>
+      <span class="text-cyan-400 font-bold text-lg">Status</span>
+      <span class="text-yellow-600 font-bold text-lg">Action</span>
+    </div>
+
+    <div id="task-list" class="flex flex-col gap-4"></div>
+    <dialog id="add-modal" class="rounded-2xl m-auto">
+      <div class="bg-white rounded-2xl p-10 w-[520px] shadow-2xl">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-bold">Add Task</h2>
+          <button
+            onclick="closeAddModal()"
+            class="border border-gray-400 rounded-lg w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-gray-100 text-lg"
+          >
+            ✕
+          </button>
+        </div>
+
+        <label class="block font-bold  mb-2">Task</label>
+        <input
+          id="add-name"
+          type="text"
+          placeholder="Web Homework"
+          class="w-full border-2 border-cyan-400 rounded-xl px-4 py-3 outline-none mb-5 focus:border-cyan-500"
+        />
+
+        <label class="block font-bold  mb-3">Priority</label>
+        <div class="flex gap-3 mb-5" id="add-priority-btns">
+          <button onclick="selectPriority('add','High')" id="add-p-High"
+            class="priority-btn px-6 py-2 rounded-full border-2 font-bold border-red-500 text-red-500 hover:bg-red-500 hover:text-white transition">
+            High
+          </button>
+          <button onclick="selectPriority('add','Medium')" id="add-p-Medium"
+            class="priority-btn px-6 py-2 rounded-full border-2 font-bold  border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-white transition">
+            Medium
+          </button>
+          <button onclick="selectPriority('add','Low')" id="add-p-Low"
+            class="priority-btn px-6 py-2 rounded-full border-2 font-bold  border-green-500 text-green-500 hover:bg-green-500 transition">
+            Low
+          </button>
+        </div>
+
+        <label class="block font-bold  mb-3">Status</label>
+        <div class="flex gap-3 mb-8" id="add-status-btns">
+          <button onclick="selectStatus('add','To Do')" id="add-s-To Do"
+            class="status-btn px-5 py-2 rounded-full border-2 font-bold  border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition">
+            To Do
+          </button>
+          <button onclick="selectStatus('add','Progress')" id="add-s-Progress"
+            class="status-btn px-5 py-2 rounded-full border-2 font-bold  border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition">
+            Progress
+          </button>
+          <button onclick="selectStatus('add','Done')" id="add-s-Done"
+            class="status-btn px-5 py-2 rounded-full border-2 font-bold  border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition">
+            Done
+          </button>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="addTask()"
+            class="bg-purple-800 text-white font-bold text-lg px-12 py-3 rounded-2xl hover:bg-purple-900 transition">
+            Add
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="edit-modal" class="rounded-2xl m-auto">
+      <div class="bg-white rounded-2xl p-10 w-[520px] shadow-2xl">
+        <h2 class="text-2xl font-bold mb-6">Edit Task</h2>
+        <label class="block font-bold  mb-2">Task</label>
+        <input id="edit-name" type="text"
+          class="w-full border-2 border-cyan-400 rounded-xl px-4 py-3  outline-none mb-5 focus:border-cyan-500"/>
+        <label class="block font-bold  mb-3">Priority</label>
+        <div class="flex gap-3 mb-5">
+          <button onclick="selectPriority('edit','High')" id="edit-p-High"
+            class="priority-btn px-6 py-2 rounded-full border-2 font-bold  border-red-500 text-red-500 hover:bg-red-500 hover:text-white transition">High</button>
+          <button onclick="selectPriority('edit','Medium')" id="edit-p-Medium"
+            class="priority-btn px-6 py-2 rounded-full border-2 font-bold  border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-white transition">Medium</button>
+          <button onclick="selectPriority('edit','Low')" id="edit-p-Low"
+            class="priority-btn px-6 py-2 rounded-full border-2 font-bold  border-green-500 text-green-500 hover:bg-green-500 hover:text-white transition">Low</button>
+        </div>
+        <label class="block font-bold  mb-3">Status</label>
+        <div class="flex gap-3 mb-8">
+          <button onclick="selectStatus('edit','To Do')" id="edit-s-To Do"
+            class="status-btn px-5 py-2 rounded-full border-2 font-bold  border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition">To Do</button>
+          <button onclick="selectStatus('edit','Progress')" id="edit-s-Progress"
+            class="status-btn px-5 py-2 rounded-full border-2 font-bold  border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition">Progress</button>
+          <button onclick="selectStatus('edit','Done')" id="edit-s-Done"
+            class="status-btn px-5 py-2 rounded-full border-2 font-bold  border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-white transition">Done</button>
+        </div>
+        <div class="flex justify-end gap-4 ">
+          <button onclick="closeEditModal()"
+            class="bg-red-500 text-white font-bold text-lg px-9 py-3 rounded-2xl hover:bg-red-600 transition">Cancel</button>
+          <button onclick="updateTask()"
+            class="bg-purple-800 text-white font-bold text-lg px-9 py-3 rounded-2xl hover:bg-purple-900 transition">Update</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="delete-modal" class="rounded-2xl  m-auto">
+      <div class="bg-white rounded-2xl p-12 w-[460px] shadow-2xl text-center">
+        <p class="text-red-500 font-bold text-2xl mb-6">Are you sure?</p>
+        <div class="text-6xl mb-8">⚠️</div>
+        <div class="flex justify-center gap-5">
+          <button onclick="confirmDelete()"
+            class="bg-red-400 text-white font-bold text-lg px-10 py-3 rounded-2xl hover:bg-red-600 transition">Yes</button>
+          <button onclick="closeDeleteModal()"
+            class="bg-blue-500 text-white font-bold text-lg px-10 py-3 rounded-2xl hover:bg-blue-700 transition">No</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="../js/todo.js"></script>
+  </body>
+</html>
